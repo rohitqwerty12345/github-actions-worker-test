@@ -1,0 +1,28 @@
+name: Test 60 Minute Backend Worker
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+
+    steps:
+      - name: Start test
+        run: |
+          echo "Backend worker simulation started."
+          echo "This test will run for 60 minutes."
+          echo "No OpenAI, Deepgram, or Supabase API will be called."
+
+      - name: Simulate 60 minutes of processing
+        run: |
+          for i in {1..60}
+          do
+            echo "Processing minute $i of 60..."
+            sleep 60
+          done
+
+      - name: Finish test
+        run: |
+          echo "Backend worker simulation completed successfully."
